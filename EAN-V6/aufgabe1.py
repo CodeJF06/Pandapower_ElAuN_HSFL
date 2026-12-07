@@ -17,15 +17,15 @@ NOTIZEN = {
         "die 1,7 % Spannungsänderung der Wicklung: Die Stufe liegt auf der "
         "Oberspannungsseite, die Unterspannung ist ungefähr proportional zu "
         "1 / (1 + n · 1,7 %) und ändert sich bei negativen Stufen daher stärker. Das "
-        "Regelband 0,99 … 1,01 p.u. (2 %) ist damit nur knapp breiter als eine Stufe im "
-        "genutzten Bereich (−3 … −5: 2,1 bis 2,2 %). In allen Fällen dieses Versuchs findet "
+        "Regelband 0,99–1,01 p.u. (2 %) ist damit nur knapp breiter als eine Stufe im "
+        "genutzten Bereich (Stufen −3 bis −5: 2,1 bis 2,2 %). In allen Fällen dieses Versuchs findet "
         "der Regler eine Stufe im Band; bei einem schmaleren Band könnte er zwischen zwei "
         "Stufen hin- und herschalten."
     ),
     "1.3": (
         "**Antwort:** Ohne Regelung fallen schon über dem Transformator 7,7 % ab "
         "(Sammelschiene 0,9233 p.u., wie in V5). Der Regler schaltet auf Stufe **−4** und "
-        "hebt die Sammelschiene auf **1,0047 p.u.**. Alle Knotenspannungen steigen dadurch "
+        "hebt die Sammelschiene auf **1,0047 p.u.** an. Alle Knotenspannungen steigen dadurch "
         "um 0,082 bis 0,086 p.u., die Form des Spannungsprofils in den Strängen bleibt "
         "gleich. Die Strangenden liegen jetzt bei 0,977 (S3) bis 0,996 p.u. (S1), das "
         "Minimum bei **0,9597 p.u. an S3 K3**, das Maximum an der Sammelschiene. Alle "
@@ -33,7 +33,7 @@ NOTIZEN = {
     ),
     "1.4b": (
         "**Antwort:** Ja. Die Sammelschiene liegt in allen Fällen im Regelband "
-        "(0,9987 … 1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf "
+        "(0,9987–1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf "
         "Stufe −5, bei 60 % Last zurück auf −3; mit Einspeisung bleibt er auf −4. Ohne "
         "Regelung schwankt die Sammelschiene dagegen zwischen 0,895 und 0,952 p.u.\n\n"
         "Der Regler hält aber nur die Sammelschiene innerhalb von ±1 %. Was in den "
@@ -78,7 +78,7 @@ from netz import md_tabelle, zahl  # noqa: E402,F401
 
 
 def zeile(titel, net, w):
-    return ([titel, f"{netz.stufe(net):+d}" if netz.stufe(net) else "0", f"{w['ss']:.4f}"]
+    return ([titel, netz.stufe_text(netz.stufe(net)), f"{w['ss']:.4f}"]
             + [f"{w[k]:.4f}" for k in netz.ENDEN]
             + [f"{w['min']:.4f} ({w['ort_min']})", f"{w['max']:.4f} ({w['ort_max']})",
                "ja" if netz.im_band(w) else "**nein**"])
@@ -106,7 +106,7 @@ def main():
         stufen.append((t, netz.kennwerte(kennlinie)["ss"]))
     kennlinie_md = md_tabelle(
         ["Stufe", "Übersetzung [kV/kV]", "U SS [p.u.]", "im Regelband", "ΔU zur nächsten Stufe [%]"],
-        [[f"{t:+d}" if t else "0",
+        [[netz.stufe_text(t),
           f"{110 * (1 + t * netz.STUFE_PROZENT / 100):.2f} / 20",
           f"{u:.4f}", "ja" if netz.BAND_PU[0] <= u <= netz.BAND_PU[1] else "",
           zahl((stufen[i + 1][1] - u) * 100, 2) if i + 1 < len(stufen) else "–"]
@@ -140,7 +140,7 @@ def main():
 
     bild = "aufgabe1_spannungsband.png"
     netz.plot_spannungsband(band, os.path.join(ordner, bild),
-                            "Spannungsbereich im 20-kV-Netz je Fall (Balken: U min … U max)")
+                            "Spannungsbereich im 20-kV-Netz je Fall (Balken: U min bis U max)")
 
     netz.schreibe_md(AUSGABE, [
         f"# {TITEL}",
@@ -158,11 +158,12 @@ def main():
         "```python\nfrom pandapower.control import DiscreteTapControl\n"
         "net.trafo[\"tap_min\"], net.trafo[\"tap_max\"] = -9, 9\n"
         "net.trafo[\"tap_step_percent\"] = 1.7\n"
-        f"DiscreteTapControl(net, element_index=0, vm_lower_pu={netz.BAND_PU[0]}, "
-        f"vm_upper_pu={netz.BAND_PU[1]}, side=\"lv\")\n"
+        "DiscreteTapControl(net, element_index=0,\n"
+        f"                   vm_lower_pu={netz.BAND_PU[0]}, vm_upper_pu={netz.BAND_PU[1]},\n"
+        "                   side=\"lv\")\n"
         "pp.runpp(net, run_control=True)\n```",
         "Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, "
-        f"Regelband {netz.BAND_PU[0]:.2f} … {netz.BAND_PU[1]:.2f} p.u.). Negative Stufen "
+        f"Regelband {netz.band_text()} p.u.). Negative Stufen "
         "verkleinern die Übersetzung und heben die Unterspannung an:\n\n" + kennlinie_md,
         NOTIZEN.get("1.2"),
         "## 1.3 Knotenspannungen mit Spannungsregelung",

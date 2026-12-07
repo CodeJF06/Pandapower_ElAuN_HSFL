@@ -31,16 +31,17 @@ Labor Elektrische Anlagen und Netze 1, WS 2026/27
 
 Alle Ergebnisse wurden mit pandapower berechnet und von den Python-Skripten
 automatisch erzeugt. Das Netz ist das Mittelspannungsnetz aus EAN-V5 im Betrieb
-als Strahlennetz.
+als Strahlennetz. Die Dateien liegen im Ordner `EAN-V6/`, außer `EAN-V5/netz.py`.
 
 | Datei | Inhalt |
 | :--- | :--- |
-| `EAN-V6/aufgabe1_grundgeruest.py`, `aufgabe2_grundgeruest.py` | Aufgaben 1 und 2, einfache Fassung |
-| `EAN-V6/netz.py` | Stufenschalter, Regelband, Fälle aus Tabelle 1 und 2, gemeinsamer Code für V6 |
+| `aufgabe1_grundgeruest.py` | Aufgabe 1, einfache Fassung |
+| `aufgabe2_grundgeruest.py` | Aufgabe 2, einfache Fassung |
+| `netz.py` | Stufenschalter, Regelband, Fälle aus Tabelle 1 und 2, gemeinsamer Code für V6 |
 | `EAN-V5/netz.py` | Netzdaten des Mittelspannungsnetzes (aus EAN-V5) |
-| `EAN-V6/aufgabe1.py`, `aufgabe2.py` | Auswertung je Aufgabe mit Antworten |
-| `EAN-V6/abgabe.py` | rechnet alle Aufgaben und erzeugt diese Datei |
-| `EAN-V6/ergebnisse/` | Ergebnisse je Aufgabe und Bilder |
+| `aufgabe1.py`, `aufgabe2.py` | Auswertung je Aufgabe mit Antworten |
+| `abgabe.py` | rechnet alle Aufgaben und erzeugt diese Datei |
+| `ergebnisse/` | Ergebnisse je Aufgabe und Bilder |
 
 ## Inhalt
 

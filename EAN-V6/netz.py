@@ -101,6 +101,15 @@ def stufe(net):
     return int(round(net.trafo.tap_pos.iloc[0]))
 
 
+def stufe_text(t):
+    """Stufe mit Vorzeichen und echtem Minus: −4, 0, +3."""
+    return zahl(t, 0) if t <= 0 else f"+{t}"
+
+
+def band_text():
+    return f"{de(BAND_PU[0], 2)}–{de(BAND_PU[1], 2)}"
+
+
 def mv(net):
     """Spannungen aller 20-kV-Knoten (Index = Knotenname)."""
     m = net.bus.vn_kv == 20
@@ -127,9 +136,9 @@ def md_trafo(net):
         ["Typ", "S_r [MVA]", "u_k [%]", "Stufen", "Stufe [%]", "Stufenseite", "Regelknoten",
          "Regelband [p.u.]"],
         [[v5.TRAFO_TYP, f"{t.sn_mva:.0f}", f"{t.vk_percent:.2f}",
-          f"{STUFE_MIN} … +{STUFE_MAX} ({STUFE_MAX - STUFE_MIN + 1})",
+          f"{stufe_text(STUFE_MIN)} bis {stufe_text(STUFE_MAX)} ({STUFE_MAX - STUFE_MIN + 1})",
           f"{STUFE_PROZENT:.1f}", "OS (110 kV)", SAMMELSCHIENE,
-          f"{BAND_PU[0]:.2f} … {BAND_PU[1]:.2f}"]])
+          band_text()]])
 
 
 # ---------------------------------------------------------------------------

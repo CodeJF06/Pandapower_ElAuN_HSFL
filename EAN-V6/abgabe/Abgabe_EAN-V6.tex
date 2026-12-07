@@ -14,6 +14,8 @@
 \usepackage{xcolor}
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
 \renewcommand{\arraystretch}{1.15}
@@ -40,21 +42,22 @@
 \tableofcontents
 \clearpage
 
-Alle Ergebnisse wurden mit pandapower berechnet und von den Python-Skripten automatisch erzeugt. Das Netz ist das Mittelspannungsnetz aus EAN-V5 im Betrieb als Strahlennetz.
+Alle Ergebnisse wurden mit pandapower berechnet und von den Python-Skripten automatisch erzeugt. Das Netz ist das Mittelspannungsnetz aus EAN-V5 im Betrieb als Strahlennetz. Die Dateien liegen im Ordner \texttt{EAN-V6/\allowbreak{}}, außer \texttt{EAN-V5/\allowbreak{}netz.py}.
 
 \begin{table}[H]
 \centering
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.5cm}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.5cm}}
 \toprule
 \textbf{Datei} & \textbf{Inhalt} \\
 \midrule
-\texttt{EAN-V6/\allowbreak{}aufgabe1\_\allowbreak{}grundgeruest.py}, \texttt{aufgabe2\_\allowbreak{}grundgeruest.py} & Aufgaben 1 und 2, einfache Fassung \\
-\texttt{EAN-V6/\allowbreak{}netz.py} & Stufenschalter, Regelband, Fälle aus Tabelle 1 und 2, gemeinsamer Code für V6 \\
+\texttt{aufgabe1\_\allowbreak{}grundgeruest.py} & Aufgabe 1, einfache Fassung \\
+\texttt{aufgabe2\_\allowbreak{}grundgeruest.py} & Aufgabe 2, einfache Fassung \\
+\texttt{netz.py} & Stufenschalter, Regelband, Fälle aus Tabelle 1 und 2, gemeinsamer Code für V6 \\
 \texttt{EAN-V5/\allowbreak{}netz.py} & Netzdaten des Mittelspannungsnetzes (aus EAN-V5) \\
-\texttt{EAN-V6/\allowbreak{}aufgabe1.py}, \texttt{aufgabe2.py} & Auswertung je Aufgabe mit Antworten \\
-\texttt{EAN-V6/\allowbreak{}abgabe.py} & rechnet alle Aufgaben und erzeugt diese Datei \\
-\texttt{EAN-V6/\allowbreak{}ergebnisse/\allowbreak{}} & Ergebnisse je Aufgabe und Bilder \\
+\texttt{aufgabe1.py}, \texttt{aufgabe2.py} & Auswertung je Aufgabe mit Antworten \\
+\texttt{abgabe.py} & rechnet alle Aufgaben und erzeugt diese Datei \\
+\texttt{ergebnisse/\allowbreak{}} & Ergebnisse je Aufgabe und Bilder \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -79,7 +82,7 @@ Der Transformator bekommt einen Laststufenschalter mit 19 Stufen und 1,7 \% je S
 \toprule
 \textbf{Typ} & \thead{S$_\mathrm{r}$ \\ {[MVA]}} & \thead{u$_\mathrm{k}$ \\ {[\%]}} & \textbf{Stufen} & \thead{Stufe \\ {[\%]}} & \textbf{Stufenseite} & \textbf{Regelknoten} & \thead{Regelband \\ {[p.u.]}} \\
 \midrule
-40 MVA 110/20 kV & 40 & 16.20 & -9 \dots{} +9 (19) & 1.7 & OS (110 kV) & Sammelschiene 20 kV & 0.99 \dots{} 1.01 \\
+40 MVA 110/20 kV & 40 & 16.20 & $-$9 bis +9 (19) & 1.7 & OS (110 kV) & Sammelschiene 20 kV & 0,99–1,01 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -89,11 +92,13 @@ Der Transformator bekommt einen Laststufenschalter mit 19 Stufen und 1,7 \% je S
 from pandapower.control import DiscreteTapControl
 net.trafo["tap_min"], net.trafo["tap_max"] = -9, 9
 net.trafo["tap_step_percent"] = 1.7
-DiscreteTapControl(net, element_index=0, vm_lower_pu=0.99, vm_upper_pu=1.01, side="lv")
+DiscreteTapControl(net, element_index=0,
+                   vm_lower_pu=0.99, vm_upper_pu=1.01,
+                   side="lv")
 pp.runpp(net, run_control=True)
 \end{verbatim}
 
-Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Regelband 0.99 \dots{} 1.01 p.u.). Negative Stufen verkleinern die Übersetzung und heben die Unterspannung an:
+Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Regelband 0,99–1,01 p.u.). Negative Stufen verkleinern die Übersetzung und heben die Unterspannung an:
 
 \begin{table}[H]
 \centering
@@ -102,15 +107,15 @@ Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Rege
 \toprule
 \textbf{Stufe} & \thead{Übersetzung \\ {[kV/kV]}} & \thead{U SS \\ {[p.u.]}} & \textbf{im Regelband} & \thead{$\Delta$U zur nächsten Stufe \\ {[\%]}} \\
 \midrule
--9 & 93.17 / 20 & 1.1218 &  & $-$2.50 \\
--8 & 95.04 / 20 & 1.0968 &  & $-$2.42 \\
--7 & 96.91 / 20 & 1.0726 &  & $-$2.34 \\
--6 & 98.78 / 20 & 1.0492 &  & $-$2.26 \\
--5 & 100.65 / 20 & 1.0266 &  & $-$2.19 \\
--4 & 102.52 / 20 & 1.0047 & ja & $-$2.12 \\
--3 & 104.39 / 20 & 0.9834 &  & $-$2.06 \\
--2 & 106.26 / 20 & 0.9628 &  & $-$2.00 \\
--1 & 108.13 / 20 & 0.9428 &  & $-$1.95 \\
+$-$9 & 93.17 / 20 & 1.1218 &  & $-$2.50 \\
+$-$8 & 95.04 / 20 & 1.0968 &  & $-$2.42 \\
+$-$7 & 96.91 / 20 & 1.0726 &  & $-$2.34 \\
+$-$6 & 98.78 / 20 & 1.0492 &  & $-$2.26 \\
+$-$5 & 100.65 / 20 & 1.0266 &  & $-$2.19 \\
+$-$4 & 102.52 / 20 & 1.0047 & ja & $-$2.12 \\
+$-$3 & 104.39 / 20 & 0.9834 &  & $-$2.06 \\
+$-$2 & 106.26 / 20 & 0.9628 &  & $-$2.00 \\
+$-$1 & 108.13 / 20 & 0.9428 &  & $-$1.95 \\
 0 & 110.00 / 20 & 0.9233 &  & $-$1.90 \\
 +1 & 111.87 / 20 & 0.9043 &  & $-$1.85 \\
 +2 & 113.74 / 20 & 0.8858 &  & $-$1.80 \\
@@ -126,7 +131,7 @@ Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Rege
 \end{adjustbox}
 \end{table}
 
-Eine Stufe ändert die Sammelschienenspannung um 1,6 bis 2,5 \%, also mehr als die 1,7 \% Spannungsänderung der Wicklung: Die Stufe liegt auf der Oberspannungsseite, die Unterspannung ist ungefähr proportional zu 1 / (1 + n $\cdot$ 1,7 \%) und ändert sich bei negativen Stufen daher stärker. Das Regelband 0,99 \dots{} 1,01 p.u. (2 \%) ist damit nur knapp breiter als eine Stufe im genutzten Bereich ($-$3 \dots{} $-$5: 2,1 bis 2,2 \%). In allen Fällen dieses Versuchs findet der Regler eine Stufe im Band; bei einem schmaleren Band könnte er zwischen zwei Stufen hin- und herschalten.
+Eine Stufe ändert die Sammelschienenspannung um 1,6 bis 2,5 \%, also mehr als die 1,7 \% Spannungsänderung der Wicklung: Die Stufe liegt auf der Oberspannungsseite, die Unterspannung ist ungefähr proportional zu 1 / (1 + n $\cdot$ 1,7 \%) und ändert sich bei negativen Stufen daher stärker. Das Regelband 0,99–1,01 p.u. (2 \%) ist damit nur knapp breiter als eine Stufe im genutzten Bereich (Stufen $-$3 bis $-$5: 2,1 bis 2,2 \%). In allen Fällen dieses Versuchs findet der Regler eine Stufe im Band; bei einem schmaleren Band könnte er zwischen zwei Stufen hin- und herschalten.
 
 \subsection{1.3 Knotenspannungen mit Spannungsregelung}
 
@@ -140,7 +145,7 @@ Ausgangsnetz (Lasten und Generatoren wie in V5), ohne Regelung (Stufe 0) und mit
 \textbf{Fall} & \textbf{Stufe} & \thead{U SS \\ {[p.u.]}} & \thead{U S1 K4 \\ {[p.u.]}} & \thead{U S2 K4 \\ {[p.u.]}} & \thead{U S3 K4 \\ {[p.u.]}} & \thead{U S4 K4 \\ {[p.u.]}} & \thead{U min \\ {[p.u.]}} & \thead{U max \\ {[p.u.]}} & \textbf{$\pm$5 \%} \\
 \midrule
 ohne Regelung (wie V5) & 0 & 0.9233 & 0.9131 & 0.9089 & 0.8924 & 0.8995 & 0.8734 (S3 K3) & 0.9233 (SS) & \textbf{nein} \\
-mit Stufenschalter & -4 & 1.0047 & 0.9957 & 0.9916 & 0.9771 & 0.9829 & 0.9597 (S3 K3) & 1.0047 (SS) & ja \\
+mit Stufenschalter & $-$4 & 1.0047 & 0.9957 & 0.9916 & 0.9771 & 0.9829 & 0.9597 (S3 K3) & 1.0047 (SS) & ja \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -177,11 +182,11 @@ S4 K4 & 0.8995 & 0.9829 & 0.0834 \\
 \end{adjustbox}
 \end{table}
 
-\textbf{Antwort:} Ohne Regelung fallen schon über dem Transformator 7,7 \% ab (Sammelschiene 0,9233 p.u., wie in V5). Der Regler schaltet auf Stufe \textbf{$-$4} und hebt die Sammelschiene auf \textbf{1,0047 p.u.}. Alle Knotenspannungen steigen dadurch um 0,082 bis 0,086 p.u., die Form des Spannungsprofils in den Strängen bleibt gleich. Die Strangenden liegen jetzt bei 0,977 (S3) bis 0,996 p.u. (S1), das Minimum bei \textbf{0,9597 p.u. an S3 K3}, das Maximum an der Sammelschiene. Alle Knoten liegen damit im Band $\pm$5 \%, ohne Regelung lagen mehrere unter 0,9 p.u.
+\textbf{Antwort:} Ohne Regelung fallen schon über dem Transformator 7,7 \% ab (Sammelschiene 0,9233 p.u., wie in V5). Der Regler schaltet auf Stufe \textbf{$-$4} und hebt die Sammelschiene auf \textbf{1,0047 p.u.} an. Alle Knotenspannungen steigen dadurch um 0,082 bis 0,086 p.u., die Form des Spannungsprofils in den Strängen bleibt gleich. Die Strangenden liegen jetzt bei 0,977 (S3) bis 0,996 p.u. (S1), das Minimum bei \textbf{0,9597 p.u. an S3 K3}, das Maximum an der Sammelschiene. Alle Knoten liegen damit im Band $\pm$5 \%, ohne Regelung lagen mehrere unter 0,9 p.u.
 
 \subsection{1.4 Veränderte Lasten und Erzeugung}
 
-Lasten (P und Q, cos $\varphi$ bleibt gleich) und Wirkleistung der Generatoren in \% des Ausgangsnetzes nach Tabelle 1. Die Fälle werden nacheinander gerechnet, die Stufe bleibt dabei wie im Betrieb vom vorherigen Fall stehen.
+Lasten (P und Q, $\cos\varphi$ bleibt gleich) und Wirkleistung der Generatoren in \% des Ausgangsnetzes nach Tabelle 1. Die Fälle werden nacheinander gerechnet, die Stufe bleibt dabei wie im Betrieb vom vorherigen Fall stehen.
 
 \subsubsection{(a) Knotenspannungen}
 
@@ -194,12 +199,12 @@ Mit Stufenschalter:
 \toprule
 \textbf{Fall} & \textbf{Stufe} & \thead{U SS \\ {[p.u.]}} & \thead{U S1 K4 \\ {[p.u.]}} & \thead{U S2 K4 \\ {[p.u.]}} & \thead{U S3 K4 \\ {[p.u.]}} & \thead{U S4 K4 \\ {[p.u.]}} & \thead{U min \\ {[p.u.]}} & \thead{U max \\ {[p.u.]}} & \textbf{$\pm$5 \%} \\
 \midrule
-Last 100 \%, Gen 0 \% & -5 & 1.0071 & 0.9506 & 0.9835 & 0.9343 & 0.9751 & 0.9343 (S3 K3) & 1.0071 (SS) & \textbf{nein} \\
-Last 80 \%, Gen 0 \% & -4 & 1.0092 & 0.9648 & 0.9905 & 0.9522 & 0.9839 & 0.9522 (S3 K3) & 1.0092 (SS) & ja \\
-Last 60 \%, Gen 0 \% & -3 & 1.0097 & 0.9771 & 0.9960 & 0.9678 & 0.9909 & 0.9678 (S3 K3) & 1.0097 (SS) & ja \\
-Last 100 \%, Gen 60 \% & -4 & 0.9987 & 0.9711 & 0.9813 & 0.9539 & 0.9727 & 0.9431 (S3 K3) & 0.9987 (SS) & \textbf{nein} \\
-Last 100 \%, Gen 100 \% & -4 & 1.0047 & 0.9957 & 0.9916 & 0.9771 & 0.9829 & 0.9597 (S3 K3) & 1.0047 (SS) & ja \\
-Last 100 \%, Gen 120 \% & -4 & 1.0067 & 1.0067 & 0.9957 & 0.9871 & 0.9869 & 0.9665 (S3 K3) & 1.0067 (S1 K4) & ja \\
+Last 100 \%, Gen 0 \% & $-$5 & 1.0071 & 0.9506 & 0.9835 & 0.9343 & 0.9751 & 0.9343 (S3 K3) & 1.0071 (SS) & \textbf{nein} \\
+Last 80 \%, Gen 0 \% & $-$4 & 1.0092 & 0.9648 & 0.9905 & 0.9522 & 0.9839 & 0.9522 (S3 K3) & 1.0092 (SS) & ja \\
+Last 60 \%, Gen 0 \% & $-$3 & 1.0097 & 0.9771 & 0.9960 & 0.9678 & 0.9909 & 0.9678 (S3 K3) & 1.0097 (SS) & ja \\
+Last 100 \%, Gen 60 \% & $-$4 & 0.9987 & 0.9711 & 0.9813 & 0.9539 & 0.9727 & 0.9431 (S3 K3) & 0.9987 (SS) & \textbf{nein} \\
+Last 100 \%, Gen 100 \% & $-$4 & 1.0047 & 0.9957 & 0.9916 & 0.9771 & 0.9829 & 0.9597 (S3 K3) & 1.0047 (SS) & ja \\
+Last 100 \%, Gen 120 \% & $-$4 & 1.0067 & 1.0067 & 0.9957 & 0.9871 & 0.9869 & 0.9665 (S3 K3) & 1.0067 (S1 K4) & ja \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -233,7 +238,7 @@ Last 100 \%, Gen 120 \% & 0 & 0.9258 & 0.9254 & 0.9138 & 0.9034 & 0.9043 & 0.881
 
 \subsubsection{(b) Funktioniert die Regelung wie erwartet?}
 
-\textbf{Antwort:} Ja. Die Sammelschiene liegt in allen Fällen im Regelband (0,9987 \dots{} 1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf Stufe $-$5, bei 60 \% Last zurück auf $-$3; mit Einspeisung bleibt er auf $-$4. Ohne Regelung schwankt die Sammelschiene dagegen zwischen 0,895 und 0,952 p.u.
+\textbf{Antwort:} Ja. Die Sammelschiene liegt in allen Fällen im Regelband (0,9987–1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf Stufe $-$5, bei 60 \% Last zurück auf $-$3; mit Einspeisung bleibt er auf $-$4. Ohne Regelung schwankt die Sammelschiene dagegen zwischen 0,895 und 0,952 p.u.
 
 Der Regler hält aber nur die Sammelschiene innerhalb von $\pm$1 \%. Was in den Strängen passiert, sieht er nicht: Bei Last 100 \%, Gen 60 \% bleibt die Stufe auf $-$4, weil die Sammelschiene mit 0,9987 p.u. noch im Band liegt, obwohl S3 K3 auf 0,9431 p.u. absinkt.
 
@@ -258,13 +263,13 @@ Der Regler hält aber nur die Sammelschiene innerhalb von $\pm$1 \%. Was in den 
 
 \section{Aufgabe 2: Spannungsregelung durch Erzeugungsanlagen}
 
-Netz aus Aufgabe 1 im Ausgangszustand (Strahlennetz, Lasten und Generatoren 100 \%). Der Stufenschalter bleibt fest auf Stufe \textbf{-4}, die der Regler dort eingestellt hat; der Regler ist ausgeschaltet. So verändern in dieser Aufgabe nur die Generatoren die Spannungen.
+Netz aus Aufgabe 1 im Ausgangszustand (Strahlennetz, Lasten und Generatoren 100 \%). Der Stufenschalter bleibt fest auf Stufe \textbf{$-$4}, die der Regler dort eingestellt hat; der Regler ist ausgeschaltet. So verändern in dieser Aufgabe nur die Generatoren die Spannungen.
 
-Vorzeichen (Erzeugerzählpfeilsystem der Static Generators): \textbf{ind} = der Generator nimmt Blindleistung auf (Q < 0, untererregt), \textbf{cap} = der Generator gibt Blindleistung ab (Q > 0, übererregt). Q = $\pm$P $\cdot$ tan(arccos $\varphi$).
+Vorzeichen (Erzeugerzählpfeilsystem der Static Generators): \textbf{ind} = der Generator nimmt Blindleistung auf (Q < 0, untererregt), \textbf{cap} = der Generator gibt Blindleistung ab (Q > 0, übererregt). Q = $\pm$P $\cdot$ tan($\arccos\varphi$).
 
 \subsection{2.1 Blindleistung der Generatoren}
 
-Alle vier Generatoren bekommen nacheinander den cos $\varphi$ aus Tabelle 2, die Wirkleistung bleibt gleich.
+Alle vier Generatoren bekommen nacheinander den $\cos\varphi$ aus Tabelle 2, die Wirkleistung bleibt gleich.
 
 \subsubsection{(a) Knotenspannungen}
 
@@ -287,14 +292,14 @@ S4 K1 & 0.9927 & 0.9300 & 0.9514 & 1.0298 & 1.0463 \\
 \end{adjustbox}
 \end{table}
 
-Prozentuale Spannungsänderung gegenüber cos $\varphi$ = 1,0:
+Prozentuale Spannungsänderung, jeweils bezogen auf den Referenzfall \textbf{$\cos\varphi$ = 1,0}: $\Delta$U = (U $-$ U$_\mathrm{ref}$) / U$_\mathrm{ref}$ $\cdot$ 100 \% mit U$_\mathrm{ref}$ = Spannung desselben Knotens bei $\cos\varphi$ = 1,0:
 
 \begin{table}[H]
 \centering
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
-\textbf{Knoten} & \thead{0,90 ind \\ {[\%]}} & \thead{0,95 ind \\ {[\%]}} & \thead{0,95 cap \\ {[\%]}} & \thead{0,90 cap \\ {[\%]}} \\
+\textbf{Knoten} & \thead{$\Delta$U 0,90 ind \\ {[\%]}} & \thead{$\Delta$U 0,95 ind \\ {[\%]}} & \thead{$\Delta$U 0,95 cap \\ {[\%]}} & \thead{$\Delta$U 0,90 cap \\ {[\%]}} \\
 \midrule
 Sammelschiene 20 kV & $-$5.28 & $-$3.47 & 3.12 & 4.50 \\
 S1 K4 & $-$6.83 & $-$4.49 & 4.02 & 5.80 \\
@@ -325,7 +330,7 @@ Externes Netz & 18.70 & 32.83 & 27.98 & 10.36 & 6.67 \\
 \end{adjustbox}
 \end{table}
 
-\textbf{Antwort:} Induktive Blindleistung (Aufnahme) senkt alle Spannungen, kapazitive (Abgabe) hebt sie an. Bei cos $\varphi$ = 0,90 ind sinkt S3 K4 um 10,1 \% auf 0,8787 p.u., bei 0,90 cap steigt es um 8,4 \% auf 1,0590 p.u.; dann liegen auch S1 K4 (1,0535 p.u.) und die Sammelschiene (1,0499 p.u.) an bzw. über der Grenze von 1,05 p.u. Die Änderung ist ungefähr proportional zur Blindleistung: Bei 0,95 ist Q rund 68 \% von Q bei 0,90 und die Spannungsänderung rund 66 \%.
+\textbf{Antwort:} Induktive Blindleistung (Aufnahme) senkt alle Spannungen, kapazitive (Abgabe) hebt sie an. Bei $\cos\varphi$ = 0,90 ind sinkt S3 K4 um 10,1 \% auf 0,8787 p.u., bei 0,90 cap steigt es um 8,4 \% auf 1,0590 p.u.; dann liegen auch S1 K4 (1,0535 p.u.) und die Sammelschiene (1,0499 p.u.) an bzw. über der Grenze von 1,05 p.u. Die Änderung ist ungefähr proportional zur Blindleistung: Bei 0,95 ist Q rund 68 \% von Q bei 0,90 und die Spannungsänderung rund 66 \%.
 
 Auch die Sammelschiene ändert sich um $-$5,3 bis +4,5 \%, weil die Stufe fest ist: Die Blindleistung aller vier Generatoren (bei 0,90 zusammen 10,7 Mvar) fließt über den Transformator mit u$_\mathrm{k}$ = 16,2 \%, das sind grob 0,162 $\cdot$ 10,7 / 40 $\approx$ 4 \%. Das externe Netz liefert entsprechend 32,8 Mvar (0,90 ind) statt 18,7 Mvar. Im Betrieb würde der Stufenschalter die Sammelschiene nachregeln.
 
@@ -334,14 +339,14 @@ Auch die Sammelschiene ändert sich um $-$5,3 bis +4,5 \%, weil die Stufe fest i
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{../ergebnisse/aufgabe2_profile.png}
-\caption{Spannung entlang der Stränge für alle cos $\varphi$}
+\caption{Spannung entlang der Stränge für alle $\cos\varphi$}
 \end{figure}
 
-Die Form der Profile bleibt erhalten, die Kurven verschieben sich mit dem cos $\varphi$ nach oben oder unten. Am weitesten auseinander laufen die Freileitungsstränge, allen voran S3. Bei kapazitivem Betrieb wird das Strangende von S1 und S3, wo G1 und G3 einspeisen, zum höchsten Punkt des Strangs.
+Die Form der Profile bleibt erhalten, die Kurven verschieben sich mit dem $\cos\varphi$ nach oben oder unten. Am weitesten auseinander laufen die Freileitungsstränge, allen voran S3. Bei kapazitivem Betrieb wird das Strangende von S1 und S3, wo G1 und G3 einspeisen, zum höchsten Punkt des Strangs.
 
 \subsubsection{(c) Kabel und Freileitung im Vergleich}
 
-Spannungsänderung, die im Strang selbst entsteht (Änderung am Generatorknoten minus Änderung an der Sammelschiene, in Prozentpunkten bezogen auf 20 kV, gegenüber cos $\varphi$ = 1,0):
+Spannungsänderung, die im Strang selbst entsteht (Änderung am Generatorknoten minus Änderung an der Sammelschiene, in Prozentpunkten von 20 kV; Referenzfall $\cos\varphi$ = 1,0):
 
 \begin{table}[H]
 \centering
@@ -365,14 +370,15 @@ Erklärung: Der Spannungsabfall längs einer Leitung ist näherungsweise $\Delta
 
 \subsection{2.2 Automatische Spannungsregelung von G1 und G3}
 
-G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf \textbf{1,00 p.u.} In pandapower ist das ein Generator \texttt{gen} (PV-Knoten) statt eines Static Generators: Er hält P und die Spannung fest, die Blindleistung ergibt sich aus dem Lastfluss. Sie ist auf cos $\varphi$ = 0,90 ind \dots{} 0,90 cap begrenzt, also $\pm$0,484 $\cdot$ P (G1, G3: $\pm$2,91 Mvar); wird die Grenze erreicht, hält der Generator die Grenze und die Spannung weicht ab (\texttt{enforce\_\allowbreak{}q\_\allowbreak{}lims=True}). G2 und G4 bleiben bei cos $\varphi$ = 1.
+G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf \textbf{1,00 p.u.}; in pandapower ist das ein Generator \texttt{gen} (PV-Knoten) statt eines Static Generators: Er hält P und die Spannung fest, die Blindleistung ergibt sich aus dem Lastfluss. Sie ist auf $\cos\varphi$ = 0,90 ind bis 0,90 cap begrenzt, also $\pm$0,484 $\cdot$ P (G1, G3: $\pm$2,91 Mvar); wird die Grenze erreicht, hält der Generator die Grenze und die Spannung weicht ab (\texttt{enforce\_\allowbreak{}q\_\allowbreak{}lims=True}). G2 und G4 bleiben bei $\cos\varphi$ = 1.
 
 \begin{verbatim}
-pp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0, min_q_mvar=-q_max, max_q_mvar=q_max, name="G1")
+pp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0,
+              min_q_mvar=-q_max, max_q_mvar=q_max, name="G1")
 pp.runpp(net, enforce_q_lims=True)
 \end{verbatim}
 
-Überprüfung mit Lasten an allen Knoten auf 80 \%, 100 \% und 120 \%, jeweils ohne Regelung (cos $\varphi$ = 1) und mit Regelung:
+Überprüfung mit Lasten an allen Knoten auf 80 \%, 100 \% und 120 \%, jeweils ohne Regelung ($\cos\varphi$ = 1) und mit Regelung:
 
 \begin{table}[H]
 \centering
@@ -398,10 +404,10 @@ pp.runpp(net, enforce_q_lims=True)
 \caption{Spannung entlang der Stränge ohne und mit Regelung}
 \end{figure}
 
-\textbf{Antwort:} Die Regelung funktioniert. Bei 100 \% und 120 \% Last halten G1 und G3 ihre Knoten genau auf 1,0000 p.u., die Blindleistung passt sich der Last an: G3 von 0,16 über 1,36 auf 2,64 Mvar, G1 von $-$2,91 über $-$0,23 auf 2,80 Mvar. Bei 80 \% Last erreicht G1 die induktive Grenze ($-$2,91 Mvar, cos $\varphi$ = 0,90), die Spannung liegt dann mit 1,0003 p.u. knapp über dem Sollwert.
+\textbf{Antwort:} Die Regelung funktioniert. Bei 100 \% und 120 \% Last halten G1 und G3 ihre Knoten genau auf 1,0000 p.u., die Blindleistung passt sich der Last an: G3 von 0,16 über 1,36 auf 2,64 Mvar, G1 von $-$2,91 über $-$0,23 auf 2,80 Mvar. Bei 80 \% Last erreicht G1 die induktive Grenze ($-$2,91 Mvar, $\cos\varphi$ = 0,90), die Spannung liegt dann mit 1,0003 p.u. knapp über dem Sollwert.
 
-Ohne Regelung schwankt U an G3 zwischen 1,0102 und 0,9390 p.u., mit Regelung bleibt sie konstant. Das Minimum im Netz steigt bei 120 \% Last von 0,9210 auf 0,9673 p.u.; mit Regelung liegen in allen drei Fällen alle Knoten im Band $\pm$5 \% (0,9673 \dots{} 1,0111 p.u.).
+Ohne Regelung schwankt U an G3 zwischen 1,0102 und 0,9390 p.u., mit Regelung bleibt sie konstant. Das Minimum im Netz steigt bei 120 \% Last von 0,9210 auf 0,9673 p.u.; mit Regelung liegen in allen drei Fällen alle Knoten im Band $\pm$5 \% (0,9673–1,0111 p.u.).
 
-Grenzen: Geregelt wird nur der eigene Knoten; Knoten zwischen Sammelschiene und Generator (S3 K2, S3 K3) bleiben darunter. Bei 120 \% Last ist G1 mit 2,80 von 2,91 Mvar fast an der Grenze, viel Reserve bleibt nicht. Die zusätzliche Blindleistung erhöht die Ströme und damit die Verluste, und weil die Stufe fest ist, verschiebt sie auch die Sammelschiene (1,0080 \dots{} 1,0111 p.u.).
+Grenzen: Geregelt wird nur der eigene Knoten; Knoten zwischen Sammelschiene und Generator (S3 K2, S3 K3) bleiben darunter. Bei 120 \% Last ist G1 mit 2,80 von 2,91 Mvar fast an der Grenze, viel Reserve bleibt nicht. Die zusätzliche Blindleistung erhöht die Ströme und damit die Verluste, und weil die Stufe fest ist, verschiebt sie auch die Sammelschiene (1,0080–1,0111 p.u.).
 
 \end{document}

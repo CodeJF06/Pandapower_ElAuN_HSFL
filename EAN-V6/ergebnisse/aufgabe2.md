@@ -1,6 +1,6 @@
 # Aufgabe 2: Spannungsregelung durch Erzeugungsanlagen
 
-Netz aus Aufgabe 1 im Ausgangszustand (Strahlennetz, Lasten und Generatoren 100 %). Der Stufenschalter bleibt fest auf Stufe **-4**, die der Regler dort eingestellt hat; der Regler ist ausgeschaltet. So verändern in dieser Aufgabe nur die Generatoren die Spannungen.
+Netz aus Aufgabe 1 im Ausgangszustand (Strahlennetz, Lasten und Generatoren 100 %). Der Stufenschalter bleibt fest auf Stufe **−4**, die der Regler dort eingestellt hat; der Regler ist ausgeschaltet. So verändern in dieser Aufgabe nur die Generatoren die Spannungen.
 
 Vorzeichen (Erzeugerzählpfeilsystem der Static Generators): **ind** = der Generator nimmt Blindleistung auf (Q < 0, untererregt), **cap** = der Generator gibt Blindleistung ab (Q > 0, übererregt). Q = ±P · tan(arccos φ).
 
@@ -20,9 +20,9 @@ Sammelschiene und Generatorknoten:
 | S3 K4 | 0.9771 | 0.8787 | 0.9127 | 1.0340 | 1.0590 |
 | S4 K1 | 0.9927 | 0.9300 | 0.9514 | 1.0298 | 1.0463 |
 
-Prozentuale Spannungsänderung gegenüber cos φ = 1,0:
+Prozentuale Spannungsänderung, jeweils bezogen auf den Referenzfall **cos φ = 1,0**: ΔU = (U − U_ref) / U_ref · 100 % mit U_ref = Spannung desselben Knotens bei cos φ = 1,0:
 
-| Knoten | 0,90 ind [%] | 0,95 ind [%] | 0,95 cap [%] | 0,90 cap [%] |
+| Knoten | ΔU 0,90 ind [%] | ΔU 0,95 ind [%] | ΔU 0,95 cap [%] | ΔU 0,90 cap [%] |
 | :--- | ---: | ---: | ---: | ---: |
 | Sammelschiene 20 kV | −5.28 | −3.47 | 3.12 | 4.50 |
 | S1 K4 | −6.83 | −4.49 | 4.02 | 5.80 |
@@ -52,7 +52,7 @@ Die Form der Profile bleibt erhalten, die Kurven verschieben sich mit dem cos φ
 
 ### (c) Kabel und Freileitung im Vergleich
 
-Spannungsänderung, die im Strang selbst entsteht (Änderung am Generatorknoten minus Änderung an der Sammelschiene, in Prozentpunkten bezogen auf 20 kV, gegenüber cos φ = 1,0):
+Spannungsänderung, die im Strang selbst entsteht (Änderung am Generatorknoten minus Änderung an der Sammelschiene, in Prozentpunkten von 20 kV; Referenzfall cos φ = 1,0):
 
 | Knoten | Art | Entfernung [km] | 0,90 ind [%] | 0,95 ind [%] | 0,95 cap [%] | 0,90 cap [%] |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -67,10 +67,11 @@ Erklärung: Der Spannungsabfall längs einer Leitung ist näherungsweise ΔU ≈
 
 ## 2.2 Automatische Spannungsregelung von G1 und G3
 
-G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf **1,00 p.u.** In pandapower ist das ein Generator `gen` (PV-Knoten) statt eines Static Generators: Er hält P und die Spannung fest, die Blindleistung ergibt sich aus dem Lastfluss. Sie ist auf cos φ = 0,90 ind … 0,90 cap begrenzt, also ±0,484 · P (G1, G3: ±2,91 Mvar); wird die Grenze erreicht, hält der Generator die Grenze und die Spannung weicht ab (`enforce_q_lims=True`). G2 und G4 bleiben bei cos φ = 1.
+G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf **1,00 p.u.**; in pandapower ist das ein Generator `gen` (PV-Knoten) statt eines Static Generators: Er hält P und die Spannung fest, die Blindleistung ergibt sich aus dem Lastfluss. Sie ist auf cos φ = 0,90 ind bis 0,90 cap begrenzt, also ±0,484 · P (G1, G3: ±2,91 Mvar); wird die Grenze erreicht, hält der Generator die Grenze und die Spannung weicht ab (`enforce_q_lims=True`). G2 und G4 bleiben bei cos φ = 1.
 
 ```python
-pp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0, min_q_mvar=-q_max, max_q_mvar=q_max, name="G1")
+pp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0,
+              min_q_mvar=-q_max, max_q_mvar=q_max, name="G1")
 pp.runpp(net, enforce_q_lims=True)
 ```
 
@@ -89,6 +90,6 @@ pp.runpp(net, enforce_q_lims=True)
 
 **Antwort:** Die Regelung funktioniert. Bei 100 % und 120 % Last halten G1 und G3 ihre Knoten genau auf 1,0000 p.u., die Blindleistung passt sich der Last an: G3 von 0,16 über 1,36 auf 2,64 Mvar, G1 von −2,91 über −0,23 auf 2,80 Mvar. Bei 80 % Last erreicht G1 die induktive Grenze (−2,91 Mvar, cos φ = 0,90), die Spannung liegt dann mit 1,0003 p.u. knapp über dem Sollwert.
 
-Ohne Regelung schwankt U an G3 zwischen 1,0102 und 0,9390 p.u., mit Regelung bleibt sie konstant. Das Minimum im Netz steigt bei 120 % Last von 0,9210 auf 0,9673 p.u.; mit Regelung liegen in allen drei Fällen alle Knoten im Band ±5 % (0,9673 … 1,0111 p.u.).
+Ohne Regelung schwankt U an G3 zwischen 1,0102 und 0,9390 p.u., mit Regelung bleibt sie konstant. Das Minimum im Netz steigt bei 120 % Last von 0,9210 auf 0,9673 p.u.; mit Regelung liegen in allen drei Fällen alle Knoten im Band ±5 % (0,9673–1,0111 p.u.).
 
-Grenzen: Geregelt wird nur der eigene Knoten; Knoten zwischen Sammelschiene und Generator (S3 K2, S3 K3) bleiben darunter. Bei 120 % Last ist G1 mit 2,80 von 2,91 Mvar fast an der Grenze, viel Reserve bleibt nicht. Die zusätzliche Blindleistung erhöht die Ströme und damit die Verluste, und weil die Stufe fest ist, verschiebt sie auch die Sammelschiene (1,0080 … 1,0111 p.u.).
+Grenzen: Geregelt wird nur der eigene Knoten; Knoten zwischen Sammelschiene und Generator (S3 K2, S3 K3) bleiben darunter. Bei 120 % Last ist G1 mit 2,80 von 2,91 Mvar fast an der Grenze, viel Reserve bleibt nicht. Die zusätzliche Blindleistung erhöht die Ströme und damit die Verluste, und weil die Stufe fest ist, verschiebt sie auch die Sammelschiene (1,0080–1,0111 p.u.).

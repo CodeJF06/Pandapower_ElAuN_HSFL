@@ -55,12 +55,12 @@ NOTIZEN = {
         "Ohne Regelung schwankt U an G3 zwischen 1,0102 und 0,9390 p.u., mit Regelung "
         "bleibt sie konstant. Das Minimum im Netz steigt bei 120 % Last von 0,9210 auf "
         "0,9673 p.u.; mit Regelung liegen in allen drei Fällen alle Knoten im Band ±5 % "
-        "(0,9673 … 1,0111 p.u.).\n\n"
+        "(0,9673–1,0111 p.u.).\n\n"
         "Grenzen: Geregelt wird nur der eigene Knoten; Knoten zwischen Sammelschiene und "
         "Generator (S3 K2, S3 K3) bleiben darunter. Bei 120 % Last ist G1 mit 2,80 von "
         "2,91 Mvar fast an der Grenze, viel Reserve bleibt nicht. Die zusätzliche "
         "Blindleistung erhöht die Ströme und damit die Verluste, und weil die Stufe fest "
-        "ist, verschiebt sie auch die Sammelschiene (1,0080 … 1,0111 p.u.)."
+        "ist, verschiebt sie auch die Sammelschiene (1,0080–1,0111 p.u.)."
     ),
 }
 
@@ -112,7 +112,7 @@ def main():
                              [[k] + [f"{u[f][i]:.4f}" for f in faelle]
                               for i, k in enumerate(knoten)])
     aenderung_md = md_tabelle(
-        ["Knoten"] + [f"{f} [%]" for f in faelle[1:]],
+        ["Knoten"] + [f"ΔU {f} [%]" for f in faelle[1:]],
         [[k] + [zahl((u[f][i] - u[ref][i]) / u[ref][i] * 100, 2) for f in faelle[1:]]
          for i, k in enumerate(knoten)])
     # Anteil des Strangs: Aenderung am Generatorknoten minus Aenderung der Sammelschiene
@@ -130,7 +130,7 @@ def main():
 
     bild = "aufgabe2_profile.png"
     netz.plot_profile(netze, os.path.join(ordner, bild),
-                      f"Spannung entlang der Stränge je cos φ der Generatoren (Stufe {stufe:+d} fest)")
+                      f"Spannung entlang der Stränge je cos φ der Generatoren (Stufe {netz.stufe_text(stufe)} fest)")
 
     # 2.2 G1 und G3 als spannungsgeregelte Generatoren (PV-Knoten mit Q-Grenzen)
     def geregelt(last, regelung):
@@ -177,13 +177,13 @@ def main():
     bild2 = "aufgabe2_regelung.png"
     netz.plot_profile(profil_netze, os.path.join(ordner, bild2),
                       f"Spannung entlang der Stränge ohne und mit Regelung von G1 und G3 "
-                      f"(Stufe {stufe:+d} fest)", spalten=2)
+                      f"(Stufe {netz.stufe_text(stufe)} fest)", spalten=2)
 
     q_grenze = netz.q_aus_cos_phi(1, netz.COS_PHI_MIN, 1)
     netz.schreibe_md(AUSGABE, [
         f"# {TITEL}",
         "Netz aus Aufgabe 1 im Ausgangszustand (Strahlennetz, Lasten und Generatoren "
-        f"100 %). Der Stufenschalter bleibt fest auf Stufe **{stufe:+d}**, die der Regler "
+        f"100 %). Der Stufenschalter bleibt fest auf Stufe **{netz.stufe_text(stufe)}**, die der Regler "
         "dort eingestellt hat; der Regler ist ausgeschaltet. So verändern in dieser "
         "Aufgabe nur die Generatoren die Spannungen.",
         "Vorzeichen (Erzeugerzählpfeilsystem der Static Generators): "
@@ -194,7 +194,9 @@ def main():
         "Alle vier Generatoren bekommen nacheinander den cos φ aus Tabelle 2, die "
         "Wirkleistung bleibt gleich.",
         "### (a) Knotenspannungen\n\nSammelschiene und Generatorknoten:\n\n" + spannung_md,
-        "Prozentuale Spannungsänderung gegenüber cos φ = 1,0:\n\n" + aenderung_md,
+        "Prozentuale Spannungsänderung, jeweils bezogen auf den Referenzfall "
+        "**cos φ = 1,0**: ΔU = (U − U_ref) / U_ref · 100 % mit U_ref = Spannung "
+        "desselben Knotens bei cos φ = 1,0:\n\n" + aenderung_md,
         "Blindleistung der Generatoren und des externen Netzes "
         "(Generator: Q > 0 = Abgabe; externes Netz: Q > 0 = Bezug):\n\n" + q_md,
         NOTIZEN.get("2.1a"),
@@ -203,20 +205,20 @@ def main():
         NOTIZEN.get("2.1b"),
         "### (c) Kabel und Freileitung im Vergleich",
         "Spannungsänderung, die im Strang selbst entsteht (Änderung am Generatorknoten "
-        "minus Änderung an der Sammelschiene, in Prozentpunkten bezogen auf 20 kV, "
-        "gegenüber cos φ = 1,0):\n\n" + strang_md,
+        "minus Änderung an der Sammelschiene, in Prozentpunkten von 20 kV; "
+        "Referenzfall cos φ = 1,0):\n\n" + strang_md,
         NOTIZEN.get("2.1c"),
         "## 2.2 Automatische Spannungsregelung von G1 und G3",
-        f"G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf **{de(netz.U_SOLL_PU, 2)} p.u.** "
-        "In pandapower ist das ein Generator `gen` (PV-Knoten) statt eines Static "
+        f"G1 und G3 regeln die Spannung an ihrem eigenen Knoten auf **{de(netz.U_SOLL_PU, 2)} p.u.**; "
+        "in pandapower ist das ein Generator `gen` (PV-Knoten) statt eines Static "
         "Generators: Er hält P und die Spannung fest, die Blindleistung ergibt sich aus "
-        f"dem Lastfluss. Sie ist auf cos φ = {de(netz.COS_PHI_MIN, 2)} ind … "
+        f"dem Lastfluss. Sie ist auf cos φ = {de(netz.COS_PHI_MIN, 2)} ind bis "
         f"{de(netz.COS_PHI_MIN, 2)} cap begrenzt, also ±{de(q_grenze, 3)} · P "
         "(G1, G3: ±" + de(6 * q_grenze, 2) + " Mvar); wird die Grenze erreicht, "
         "hält der Generator die Grenze und die Spannung weicht ab "
         "(`enforce_q_lims=True`). G2 und G4 bleiben bei cos φ = 1.",
-        "```python\npp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0, "
-        "min_q_mvar=-q_max, max_q_mvar=q_max, name=\"G1\")\n"
+        "```python\npp.create_gen(net, bus=bus_g1, p_mw=6.0, vm_pu=1.0,\n"
+        "              min_q_mvar=-q_max, max_q_mvar=q_max, name=\"G1\")\n"
         "pp.runpp(net, enforce_q_lims=True)\n```",
         "Überprüfung mit Lasten an allen Knoten auf 80 %, 100 % und 120 %, jeweils ohne "
         "Regelung (cos φ = 1) und mit Regelung:\n\n" + regel_md,

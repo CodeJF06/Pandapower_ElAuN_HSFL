@@ -12,29 +12,31 @@ Der Transformator bekommt einen Laststufenschalter mit 19 Stufen und 1,7 % je St
 
 | Typ | S_r [MVA] | u_k [%] | Stufen | Stufe [%] | Stufenseite | Regelknoten | Regelband [p.u.] |
 | :--- | ---: | ---: | :--- | ---: | :--- | :--- | :--- |
-| 40 MVA 110/20 kV | 40 | 16.20 | -9 … +9 (19) | 1.7 | OS (110 kV) | Sammelschiene 20 kV | 0.99 … 1.01 |
+| 40 MVA 110/20 kV | 40 | 16.20 | −9 bis +9 (19) | 1.7 | OS (110 kV) | Sammelschiene 20 kV | 0,99–1,01 |
 
 ```python
 from pandapower.control import DiscreteTapControl
 net.trafo["tap_min"], net.trafo["tap_max"] = -9, 9
 net.trafo["tap_step_percent"] = 1.7
-DiscreteTapControl(net, element_index=0, vm_lower_pu=0.99, vm_upper_pu=1.01, side="lv")
+DiscreteTapControl(net, element_index=0,
+                   vm_lower_pu=0.99, vm_upper_pu=1.01,
+                   side="lv")
 pp.runpp(net, run_control=True)
 ```
 
-Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Regelband 0.99 … 1.01 p.u.). Negative Stufen verkleinern die Übersetzung und heben die Unterspannung an:
+Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Regelband 0,99–1,01 p.u.). Negative Stufen verkleinern die Übersetzung und heben die Unterspannung an:
 
 | Stufe | Übersetzung [kV/kV] | U SS [p.u.] | im Regelband | ΔU zur nächsten Stufe [%] |
 | ---: | :--- | ---: | :--- | ---: |
-| -9 | 93.17 / 20 | 1.1218 |  | −2.50 |
-| -8 | 95.04 / 20 | 1.0968 |  | −2.42 |
-| -7 | 96.91 / 20 | 1.0726 |  | −2.34 |
-| -6 | 98.78 / 20 | 1.0492 |  | −2.26 |
-| -5 | 100.65 / 20 | 1.0266 |  | −2.19 |
-| -4 | 102.52 / 20 | 1.0047 | ja | −2.12 |
-| -3 | 104.39 / 20 | 0.9834 |  | −2.06 |
-| -2 | 106.26 / 20 | 0.9628 |  | −2.00 |
-| -1 | 108.13 / 20 | 0.9428 |  | −1.95 |
+| −9 | 93.17 / 20 | 1.1218 |  | −2.50 |
+| −8 | 95.04 / 20 | 1.0968 |  | −2.42 |
+| −7 | 96.91 / 20 | 1.0726 |  | −2.34 |
+| −6 | 98.78 / 20 | 1.0492 |  | −2.26 |
+| −5 | 100.65 / 20 | 1.0266 |  | −2.19 |
+| −4 | 102.52 / 20 | 1.0047 | ja | −2.12 |
+| −3 | 104.39 / 20 | 0.9834 |  | −2.06 |
+| −2 | 106.26 / 20 | 0.9628 |  | −2.00 |
+| −1 | 108.13 / 20 | 0.9428 |  | −1.95 |
 | 0 | 110.00 / 20 | 0.9233 |  | −1.90 |
 | +1 | 111.87 / 20 | 0.9043 |  | −1.85 |
 | +2 | 113.74 / 20 | 0.8858 |  | −1.80 |
@@ -46,7 +48,7 @@ Spannung der Sammelschiene je Stufe im Ausgangsnetz (ohne Regler gerechnet, Rege
 | +8 | 124.96 / 20 | 0.7833 |  | −1.60 |
 | +9 | 126.83 / 20 | 0.7673 |  | – |
 
-Eine Stufe ändert die Sammelschienenspannung um 1,6 bis 2,5 %, also mehr als die 1,7 % Spannungsänderung der Wicklung: Die Stufe liegt auf der Oberspannungsseite, die Unterspannung ist ungefähr proportional zu 1 / (1 + n · 1,7 %) und ändert sich bei negativen Stufen daher stärker. Das Regelband 0,99 … 1,01 p.u. (2 %) ist damit nur knapp breiter als eine Stufe im genutzten Bereich (−3 … −5: 2,1 bis 2,2 %). In allen Fällen dieses Versuchs findet der Regler eine Stufe im Band; bei einem schmaleren Band könnte er zwischen zwei Stufen hin- und herschalten.
+Eine Stufe ändert die Sammelschienenspannung um 1,6 bis 2,5 %, also mehr als die 1,7 % Spannungsänderung der Wicklung: Die Stufe liegt auf der Oberspannungsseite, die Unterspannung ist ungefähr proportional zu 1 / (1 + n · 1,7 %) und ändert sich bei negativen Stufen daher stärker. Das Regelband 0,99–1,01 p.u. (2 %) ist damit nur knapp breiter als eine Stufe im genutzten Bereich (Stufen −3 bis −5: 2,1 bis 2,2 %). In allen Fällen dieses Versuchs findet der Regler eine Stufe im Band; bei einem schmaleren Band könnte er zwischen zwei Stufen hin- und herschalten.
 
 ## 1.3 Knotenspannungen mit Spannungsregelung
 
@@ -55,7 +57,7 @@ Ausgangsnetz (Lasten und Generatoren wie in V5), ohne Regelung (Stufe 0) und mit
 | Fall | Stufe | U SS [p.u.] | U S1 K4 [p.u.] | U S2 K4 [p.u.] | U S3 K4 [p.u.] | U S4 K4 [p.u.] | U min [p.u.] | U max [p.u.] | ±5 % |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- |
 | ohne Regelung (wie V5) | 0 | 0.9233 | 0.9131 | 0.9089 | 0.8924 | 0.8995 | 0.8734 (S3 K3) | 0.9233 (SS) | **nein** |
-| mit Stufenschalter | -4 | 1.0047 | 0.9957 | 0.9916 | 0.9771 | 0.9829 | 0.9597 (S3 K3) | 1.0047 (SS) | ja |
+| mit Stufenschalter | −4 | 1.0047 | 0.9957 | 0.9916 | 0.9771 | 0.9829 | 0.9597 (S3 K3) | 1.0047 (SS) | ja |
 
 ### Alle Knoten
 
@@ -79,7 +81,7 @@ Ausgangsnetz (Lasten und Generatoren wie in V5), ohne Regelung (Stufe 0) und mit
 | S4 K3 | 0.8995 | 0.9829 | 0.0834 |
 | S4 K4 | 0.8995 | 0.9829 | 0.0834 |
 
-**Antwort:** Ohne Regelung fallen schon über dem Transformator 7,7 % ab (Sammelschiene 0,9233 p.u., wie in V5). Der Regler schaltet auf Stufe **−4** und hebt die Sammelschiene auf **1,0047 p.u.**. Alle Knotenspannungen steigen dadurch um 0,082 bis 0,086 p.u., die Form des Spannungsprofils in den Strängen bleibt gleich. Die Strangenden liegen jetzt bei 0,977 (S3) bis 0,996 p.u. (S1), das Minimum bei **0,9597 p.u. an S3 K3**, das Maximum an der Sammelschiene. Alle Knoten liegen damit im Band ±5 %, ohne Regelung lagen mehrere unter 0,9 p.u.
+**Antwort:** Ohne Regelung fallen schon über dem Transformator 7,7 % ab (Sammelschiene 0,9233 p.u., wie in V5). Der Regler schaltet auf Stufe **−4** und hebt die Sammelschiene auf **1,0047 p.u.** an. Alle Knotenspannungen steigen dadurch um 0,082 bis 0,086 p.u., die Form des Spannungsprofils in den Strängen bleibt gleich. Die Strangenden liegen jetzt bei 0,977 (S3) bis 0,996 p.u. (S1), das Minimum bei **0,9597 p.u. an S3 K3**, das Maximum an der Sammelschiene. Alle Knoten liegen damit im Band ±5 %, ohne Regelung lagen mehrere unter 0,9 p.u.
 
 ## 1.4 Veränderte Lasten und Erzeugung
 
@@ -91,12 +93,12 @@ Mit Stufenschalter:
 
 | Fall | Stufe | U SS [p.u.] | U S1 K4 [p.u.] | U S2 K4 [p.u.] | U S3 K4 [p.u.] | U S4 K4 [p.u.] | U min [p.u.] | U max [p.u.] | ±5 % |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- |
-| Last 100 %, Gen 0 % | -5 | 1.0071 | 0.9506 | 0.9835 | 0.9343 | 0.9751 | 0.9343 (S3 K3) | 1.0071 (SS) | **nein** |
-| Last 80 %, Gen 0 % | -4 | 1.0092 | 0.9648 | 0.9905 | 0.9522 | 0.9839 | 0.9522 (S3 K3) | 1.0092 (SS) | ja |
-| Last 60 %, Gen 0 % | -3 | 1.0097 | 0.9771 | 0.9960 | 0.9678 | 0.9909 | 0.9678 (S3 K3) | 1.0097 (SS) | ja |
-| Last 100 %, Gen 60 % | -4 | 0.9987 | 0.9711 | 0.9813 | 0.9539 | 0.9727 | 0.9431 (S3 K3) | 0.9987 (SS) | **nein** |
-| Last 100 %, Gen 100 % | -4 | 1.0047 | 0.9957 | 0.9916 | 0.9771 | 0.9829 | 0.9597 (S3 K3) | 1.0047 (SS) | ja |
-| Last 100 %, Gen 120 % | -4 | 1.0067 | 1.0067 | 0.9957 | 0.9871 | 0.9869 | 0.9665 (S3 K3) | 1.0067 (S1 K4) | ja |
+| Last 100 %, Gen 0 % | −5 | 1.0071 | 0.9506 | 0.9835 | 0.9343 | 0.9751 | 0.9343 (S3 K3) | 1.0071 (SS) | **nein** |
+| Last 80 %, Gen 0 % | −4 | 1.0092 | 0.9648 | 0.9905 | 0.9522 | 0.9839 | 0.9522 (S3 K3) | 1.0092 (SS) | ja |
+| Last 60 %, Gen 0 % | −3 | 1.0097 | 0.9771 | 0.9960 | 0.9678 | 0.9909 | 0.9678 (S3 K3) | 1.0097 (SS) | ja |
+| Last 100 %, Gen 60 % | −4 | 0.9987 | 0.9711 | 0.9813 | 0.9539 | 0.9727 | 0.9431 (S3 K3) | 0.9987 (SS) | **nein** |
+| Last 100 %, Gen 100 % | −4 | 1.0047 | 0.9957 | 0.9916 | 0.9771 | 0.9829 | 0.9597 (S3 K3) | 1.0047 (SS) | ja |
+| Last 100 %, Gen 120 % | −4 | 1.0067 | 1.0067 | 0.9957 | 0.9871 | 0.9869 | 0.9665 (S3 K3) | 1.0067 (S1 K4) | ja |
 
 Zum Vergleich ohne Regelung (Stufe 0):
 
@@ -113,7 +115,7 @@ Zum Vergleich ohne Regelung (Stufe 0):
 
 ### (b) Funktioniert die Regelung wie erwartet?
 
-**Antwort:** Ja. Die Sammelschiene liegt in allen Fällen im Regelband (0,9987 … 1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf Stufe −5, bei 60 % Last zurück auf −3; mit Einspeisung bleibt er auf −4. Ohne Regelung schwankt die Sammelschiene dagegen zwischen 0,895 und 0,952 p.u.
+**Antwort:** Ja. Die Sammelschiene liegt in allen Fällen im Regelband (0,9987–1,0097 p.u.). Bei voller Last ohne Einspeisung schaltet der Regler auf Stufe −5, bei 60 % Last zurück auf −3; mit Einspeisung bleibt er auf −4. Ohne Regelung schwankt die Sammelschiene dagegen zwischen 0,895 und 0,952 p.u.
 
 Der Regler hält aber nur die Sammelschiene innerhalb von ±1 %. Was in den Strängen passiert, sieht er nicht: Bei Last 100 %, Gen 60 % bleibt die Stufe auf −4, weil die Sammelschiene mit 0,9987 p.u. noch im Band liegt, obwohl S3 K3 auf 0,9431 p.u. absinkt.
 
