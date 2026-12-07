@@ -5,7 +5,7 @@ Labor Elektrische Anlagen und Netze 1, WS 2026/27
 | | |
 | :--- | :--- |
 | Name | Julian Fehre |
-| Datum | 26.11.2026 |
+| Datum | 07.12.2026 |
 | Code | [github.com/CodeJF06/Pandapower_ElAuN_HSFL](https://github.com/CodeJF06/Pandapower_ElAuN_HSFL/tree/main/EAN-V6) |
 
 Alle Ergebnisse wurden mit pandapower berechnet und von den Python-Skripten

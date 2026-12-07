@@ -14,7 +14,7 @@ from abgabe_werkzeug import erstelle_abgabe  # noqa: E402
 
 NAME = "Abgabe_EAN-V6"
 REPO = "https://github.com/CodeJF06/Pandapower_ElAuN_HSFL"
-DATUM = datetime.date(2026, 11, 26)
+DATUM = datetime.date(2026, 12, 7)
 
 # V6 baut auf dem Netz aus V5 auf: diese Dateien kommen mit in die ZIP
 ZUSATZ = ["EAN-V5/netz.py", "EAN-V5/mittelspannungsnetz.json"]
