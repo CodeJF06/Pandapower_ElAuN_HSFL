@@ -8,7 +8,7 @@ Ordner; die Ergebnisse werden automatisch als Markdown-Bericht erzeugt.
 | :--- | :--- | :--- |
 | [EAN-V4](EAN-V4) | Einführung in die Netzberechnung: Niederspannungsstrang mit Lasten und Generatoren | [Markdown](EAN-V4/abgabe/Abgabe_EAN-V4.md) · [PDF](EAN-V4/abgabe/Abgabe_EAN-V4.pdf) |
 | [EAN-V5](EAN-V5) | Mittelspannungsnetz in Ringtopologie: Strahlen- und Ringnetz | [Markdown](EAN-V5/abgabe/Abgabe_EAN-V5.md) · [PDF](EAN-V5/abgabe/Abgabe_EAN-V5.pdf) |
-| [EAN-V6](EAN-V6) | Spannungsregelung im Mittelspannungsnetz: Stufenschalter und Blindleistung der Generatoren | [Markdown](EAN-V6/abgabe/Abgabe_EAN-V6.md) · PDF folgt |
+| [EAN-V6](EAN-V6) | Spannungsregelung im Mittelspannungsnetz: Stufenschalter und Blindleistung der Generatoren | [Markdown](EAN-V6/abgabe/Abgabe_EAN-V6.md) · [PDF](EAN-V6/abgabe/Abgabe_EAN-V6.pdf) |
 
 ### EAN-V4: Niederspannungsstrang
 

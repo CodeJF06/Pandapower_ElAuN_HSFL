@@ -110,8 +110,9 @@ def mv(net):
 def kennwerte(net):
     """Sammelschiene, Strangenden, Minimum und Maximum als dict."""
     u = mv(net)
-    werte = {"ss": u[SAMMELSCHIENE], "min": u.min(), "ort_min": u.idxmin(),
-             "max": u.max(), "ort_max": u.idxmax()}
+    kurz = {SAMMELSCHIENE: "SS"}          # kurz, damit die Tabellen schmal bleiben
+    werte = {"ss": u[SAMMELSCHIENE], "min": u.min(), "ort_min": kurz.get(u.idxmin(), u.idxmin()),
+             "max": u.max(), "ort_max": kurz.get(u.idxmax(), u.idxmax())}
     werte.update({k: u[k] for k in ENDEN})
     return werte
 
