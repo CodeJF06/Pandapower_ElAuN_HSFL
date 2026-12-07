@@ -18,7 +18,7 @@ import subprocess
 ZEICHEN = {
     "Ω": r"$\Omega$", "φ": r"$\varphi$", "Δ": r"$\Delta$", "−": r"$-$", "…": r"\dots{}",
     "→": r"$\rightarrow$", "±": r"$\pm$", "≈": r"$\approx$", "×": r"$\times$",
-    "·": r"$\cdot$", "°": r"\textdegree{}", "≤": r"$\leq$", "≥": r"$\geq$",
+    "·": r"$\cdot$", "²": r"\textsuperscript{2}", "°": r"\textdegree{}", "≤": r"$\leq$", "≥": r"$\geq$",
 }
 SONDER = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
           "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",

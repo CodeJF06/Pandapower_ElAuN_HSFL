@@ -8,7 +8,7 @@ Ordner; die Ergebnisse werden automatisch als Markdown-Bericht erzeugt.
 | :--- | :--- | :--- |
 | [EAN-V4](EAN-V4) | Einführung in die Netzberechnung: Niederspannungsstrang mit Lasten und Generatoren | [Markdown](EAN-V4/abgabe/Abgabe_EAN-V4.md) · [PDF](EAN-V4/abgabe/Abgabe_EAN-V4.pdf) |
 | [EAN-V5](EAN-V5) | Mittelspannungsnetz in Ringtopologie: Strahlen- und Ringnetz | [Markdown](EAN-V5/abgabe/Abgabe_EAN-V5.md) · [PDF](EAN-V5/abgabe/Abgabe_EAN-V5.pdf) |
-| [EAN-V6](EAN-V6) | Spannungsregelung im Mittelspannungsnetz: Stufenschalter und Blindleistung der Generatoren | bisher nur Grundgerüste |
+| [EAN-V6](EAN-V6) | Spannungsregelung im Mittelspannungsnetz: Stufenschalter und Blindleistung der Generatoren | [Markdown](EAN-V6/abgabe/Abgabe_EAN-V6.md) · PDF folgt |
 
 ### EAN-V4: Niederspannungsstrang
 
@@ -29,6 +29,17 @@ den Strangenden an, ändert aber insgesamt nur wenig.
 
 ![Spannungsprofil Strahl- und Ringnetz aus EAN-V5](EAN-V5/ergebnisse/aufgabe3_profil.png)
 
+### EAN-V6: Spannungsregelung
+
+Dasselbe Strahlennetz, jetzt mit Laststufenschalter im Trafo (19 Stufen à
+1,7 %) und Blindleistung der Generatoren. Der Stufenschalter hebt die
+Sammelschiene auf etwa 1,0 p.u., kann den Spannungsabfall in den Strängen aber
+nicht beseitigen. Die Blindleistung der Generatoren wirkt auf den
+Freileitungssträngen rund dreimal so stark wie auf den Kabelsträngen, weil dort
+der Längsblindwiderstand X' fast dreimal so groß ist.
+
+![Spannung entlang der Stränge je cos φ der Generatoren aus EAN-V6](EAN-V6/ergebnisse/aufgabe2_profile.png)
+
 ## Aufbau
 
 ```
@@ -47,7 +58,7 @@ Jeder Versuchsordner ist gleich aufgebaut:
 | :--- | :--- |
 | `aufgabeN_grundgeruest.py` | einfache Fassung zum Nachvollziehen im Labor: Netz aufbauen, rechnen, ausgeben |
 | `aufgabeN.py` | Auswertung mit Eingaben oben (Netzdaten, Varianten, Antworten) und Markdown als Ergebnis |
-| `netz.py` (nur V5) | Netzdaten und gemeinsamer Code der V5-Aufgaben |
+| `netz.py` (V5, V6) | Netzdaten bzw. Einstellungen und gemeinsamer Code der Aufgaben |
 | `abgabe.py` | rechnet alle Aufgaben des Versuchs und erstellt die Abgabe |
 | `ergebnisse/` | Ergebnisse je Aufgabe und alle Bilder |
 | `abgabe/Abgabe_EAN-Vx.md` | Bericht mit verlinkten Bildern (für GitHub) |
@@ -99,6 +110,12 @@ jede Teilaufgabe mit einer gemeinsamen Einstellung und den Varianten, z. B.
 **EAN-V5:** Die Netzdaten stehen oben in `netz.py` (Trafo, Leitungstypen,
 Stränge mit Längen, Trennstellen, Lasten mit cos φ, Generatoren; Werte in MW und
 km). Die Antworten zu den Fragen stehen oben in `aufgabe1.py` bis `aufgabe3.py`.
+
+**EAN-V6:** Das Netz kommt aus `EAN-V5/netz.py`. Oben in `EAN-V6/netz.py` stehen
+Stufenschalter (Stufen, Stufengröße, Regelband), die Fälle aus Tabelle 1 und 2
+und die Spannungsregelung von G1 und G3 (Sollwert, Blindleistungsgrenze). In
+Aufgabe 2 bleibt die Stufe fest auf der Stufe, die der Regler im Ausgangsnetz
+einstellt, damit nur die Generatoren die Spannungen verändern.
 
 Antworten und Beobachtungen stehen jeweils bei `NOTIZEN` bzw. `"notiz"` und
 erscheinen im Bericht.
