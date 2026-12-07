@@ -18,7 +18,7 @@ import subprocess
 ZEICHEN = {
     "Ω": r"$\Omega$", "φ": r"$\varphi$", "Δ": r"$\Delta$", "−": r"$-$", "…": r"\dots{}",
     "→": r"$\rightarrow$", "±": r"$\pm$", "≈": r"$\approx$", "×": r"$\times$",
-    "·": r"$\cdot$", "°": r"\textdegree{}", "≤": r"$\leq$", "≥": r"$\geq$",
+    "·": r"$\cdot$", "²": r"\textsuperscript{2}", "°": r"\textdegree{}", "≤": r"$\leq$", "≥": r"$\geq$",
 }
 SONDER = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
           "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",
@@ -42,6 +42,8 @@ PRAEAMBEL = r"""\documentclass[11pt,a4paper]{article}
 \usepackage{xcolor}
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
 \renewcommand{\arraystretch}{1.15}
@@ -57,7 +59,10 @@ def text(s, formelzeichen=True):
     s = "".join(SONDER.get(c, c) for c in s)
     if formelzeichen:
         s = re.sub(r"(?<![A-Za-z0-9])([A-Za-z])\\_([A-Za-z]{1,8})\b", r"\1$_\\mathrm{\2}$", s)
-    return "".join(ZEICHEN.get(c, c) for c in s)
+    s = "".join(ZEICHEN.get(c, c) for c in s)
+    # cos phi, arccos phi als Formel mit aufrechtem cos
+    return s.replace(r"arccos $\varphi$", r"$\arccos\varphi$").replace(
+        r"cos $\varphi$", r"$\cos\varphi$")
 
 
 def code(s):

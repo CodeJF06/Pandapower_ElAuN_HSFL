@@ -64,10 +64,11 @@ def lies(datei):
         return f.read()
 
 
-def packe_alles(zip_datei, versuch_ordner, datum):
-    """Gemeinsamen Code und den ganzen Versuchsordner (ohne ZIPs) in der
-    Ordnerstruktur des Repos packen, damit die Skripte aus der ZIP laufen."""
-    dateien = [os.path.join(REPO_ORDNER, d) for d in GEMEINSAM]
+def packe_alles(zip_datei, versuch_ordner, datum, zusatz=()):
+    """Gemeinsamen Code, `zusatz` (Dateien anderer Versuche, auf denen dieser
+    aufbaut) und den ganzen Versuchsordner (ohne ZIPs) in der Ordnerstruktur des
+    Repos packen, damit die Skripte aus der ZIP laufen."""
+    dateien = [os.path.join(REPO_ORDNER, d) for d in list(GEMEINSAM) + list(zusatz)]
     for wurzel, ordner, namen in os.walk(versuch_ordner):
         ordner[:] = sorted(o for o in ordner if o != "__pycache__")
         dateien += [os.path.join(wurzel, n) for n in sorted(namen)
@@ -107,9 +108,10 @@ def packe_bericht(zip_datei, bericht, datum, pdf=None):
           f"{os.path.getsize(zip_datei) / 1024:.0f} kB)")
 
 
-def erstelle_abgabe(versuch_ordner, name, kopf, md_dateien, datum):
+def erstelle_abgabe(versuch_ordner, name, kopf, md_dateien, datum, zusatz=()):
     """Bericht aus `kopf` und den Ergebnisdateien `md_dateien` (relativ zum
-    Versuchsordner) erstellen und alle Abgabe-Dateien schreiben."""
+    Versuchsordner) erstellen und alle Abgabe-Dateien schreiben. `zusatz`:
+    Dateien anderer Versuche (relativ zum Repo), die mit in die ZIP kommen."""
     ordner = os.path.join(versuch_ordner, "abgabe")
     os.makedirs(ordner, exist_ok=True)
     bericht = os.path.join(ordner, f"{name}.md")
@@ -125,5 +127,5 @@ def erstelle_abgabe(versuch_ordner, name, kopf, md_dateien, datum):
     if pdf:
         print(f"Geschrieben: {os.path.relpath(pdf, REPO_ORDNER)} "
               f"({os.path.getsize(pdf) / 1024:.0f} kB)")
-    packe_alles(os.path.join(ordner, f"{name}.zip"), versuch_ordner, datum)
+    packe_alles(os.path.join(ordner, f"{name}.zip"), versuch_ordner, datum, zusatz)
     packe_bericht(os.path.join(ordner, f"{name}_Bericht.zip"), bericht, datum, pdf)
