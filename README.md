@@ -8,6 +8,7 @@ Ordner; die Ergebnisse werden automatisch als Markdown-Bericht erzeugt.
 | :--- | :--- | :--- |
 | [EAN-V4](EAN-V4) | Einführung in die Netzberechnung: Niederspannungsstrang mit Lasten und Generatoren | [Markdown](EAN-V4/abgabe/Abgabe_EAN-V4.md) · [PDF](EAN-V4/abgabe/Abgabe_EAN-V4.pdf) |
 | [EAN-V5](EAN-V5) | Mittelspannungsnetz in Ringtopologie: Strahlen- und Ringnetz | [Markdown](EAN-V5/abgabe/Abgabe_EAN-V5.md) · [PDF](EAN-V5/abgabe/Abgabe_EAN-V5.pdf) |
+| [EAN-V6](EAN-V6) | Spannungsregelung im Mittelspannungsnetz: Stufenschalter und Blindleistung der Generatoren | bisher nur Grundgerüste |
 
 ### EAN-V4: Niederspannungsstrang
 
@@ -37,6 +38,7 @@ latex_export.py          gemeinsamer Code: Markdown-Bericht nach LaTeX umwandeln
 requirements.txt
 EAN-V4/
 EAN-V5/
+EAN-V6/
 ```
 
 Jeder Versuchsordner ist gleich aufgebaut:
@@ -68,7 +70,9 @@ Das rechnet alle Aufgaben des Versuchs neu und schreibt Ergebnisse, Bericht und
 ZIP-Dateien. Einzelne Aufgaben lassen sich auch direkt starten oder in Spyder
 mit F5. Alle Ausgaben landen immer im jeweiligen Versuchsordner, egal von wo
 gestartet wird. Die Grundgerüste von V5 Aufgabe 2 und 3 laden das Netz, das
-`aufgabe1_grundgeruest.py` als `mittelspannungsnetz.json` speichert.
+`aufgabe1_grundgeruest.py` als `mittelspannungsnetz.json` speichert. V6 baut
+auf diesem Netz auf: `EAN-V6/aufgabe1_grundgeruest.py` lädt es, ergänzt den
+Stufenschalter und speichert `mittelspannungsnetz_geregelt.json` für Aufgabe 2.
 
 Für die Bilder in V5 Aufgabe 2 braucht plotly das Paket `kaleido` und einen
 installierten Chrome- oder Edge-Browser; ohne beides wird nur die interaktive
