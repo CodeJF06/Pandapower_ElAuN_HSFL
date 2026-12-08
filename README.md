@@ -134,3 +134,7 @@ erscheinen im Bericht.
   die Tabellen, aber die Zeichnung kann sich überlagern.
 - Konvergiert eine Variante nicht, wird das im Bericht vermerkt und die übrigen
   Varianten werden trotzdem berechnet.
+- Die Antworten und Beobachtungen (`NOTIZEN` bzw. `"notiz"`) sind fester Text und
+  passen sich nicht an. Wer Netzdaten, Regelband oder Fälle ändert, bekommt neue
+  Tabellen und Bilder, muss die Zahlen und Aussagen in den Antworten aber von Hand
+  anpassen. Das gilt auch für die Kurzbeschreibungen der Versuche oben in dieser Datei.
