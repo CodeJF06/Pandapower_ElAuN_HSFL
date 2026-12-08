@@ -2,7 +2,8 @@
 
 Netzberechnungen mit [pandapower](https://www.pandapower.org/) für das Labor
 *Elektrische Anlagen und Netze 1* (WS 2026/27). Jeder Versuch hat einen eigenen
-Ordner; die Ergebnisse werden automatisch als Markdown-Bericht erzeugt.
+Ordner; die Ergebnisse werden automatisch als Markdown-Bericht erzeugt. Die
+Aufgabenstellungen der Versuche sind in [AUFGABEN.md](AUFGABEN.md) zusammengefasst.
 
 | Versuch | Thema | Bericht |
 | :--- | :--- | :--- |
@@ -47,6 +48,7 @@ netzberechnung.py        gemeinsamer Code: Lastfluss, Tabellen, Netzplan, Spannu
 abgabe_werkzeug.py       gemeinsamer Code: Bericht zusammenfassen, Bilder einbetten, ZIPs
 latex_export.py          gemeinsamer Code: Markdown-Bericht nach LaTeX umwandeln und zur PDF kompilieren
 requirements.txt
+AUFGABEN.md              Zusammenfassung der Aufgabenstellungen V4 bis V6
 EAN-V4/
 EAN-V5/
 EAN-V6/
